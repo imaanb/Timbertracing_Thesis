@@ -1,0 +1,61 @@
+run_id,method,feature_types,use_env_var,test_method
+39,GPR,"['isotope', 'genetic', 'chemical']",False,KF_RND
+40,GPR,"['isotope', 'genetic', 'chemical']",True,KF_RND
+41,GPR,"['isotope', 'genetic', 'chemical']",False,KF_GRD
+42,GPR,"['isotope', 'genetic', 'chemical']",True,KF_GRD
+13,RF_GPR,"['isotope', 'genetic', 'chemical']",True,KF_RND
+14,RF_GPR,"['isotope', 'genetic', 'chemical']",True,KF_GRD
+13,RF_GPR,"['isotope', 'genetic', 'chemical']",True,KF_RND
+14,RF_GPR,"['isotope', 'genetic', 'chemical']",True,KF_GRD
+1,RF_GPR,['isotope'],True,KF_RND
+2,RF_GPR,['isotope'],True,KF_GRD
+15,GPR,['isotope'],False,KF_RND
+16,GPR,['isotope'],True,KF_RND
+17,GPR,['isotope'],False,KF_GRD
+18,GPR,['isotope'],True,KF_GRD
+5,RF_GPR,['chemical'],True,KF_RND
+6,RF_GPR,['chemical'],True,KF_GRD
+23,GPR,['chemical'],False,KF_RND
+24,GPR,['chemical'],True,KF_RND
+25,GPR,['chemical'],False,KF_GRD
+26,GPR,['chemical'],True,KF_GRD
+3,RF_GPR,['genetic'],True,KF_RND
+4,RF_GPR,['genetic'],True,KF_GRD
+19,GPR,['genetic'],False,KF_RND
+20,GPR,['genetic'],True,KF_RND
+21,GPR,['genetic'],False,KF_GRD
+22,GPR,['genetic'],True,KF_GRD
+13,RF_GPR,"['isotope', 'genetic', 'chemical']",True,KF_RND
+14,RF_GPR,"['isotope', 'genetic', 'chemical']",True,KF_GRD
+39,GPR,"['isotope', 'genetic', 'chemical']",False,KF_RND
+40,GPR,"['isotope', 'genetic', 'chemical']",True,KF_RND
+41,GPR,"['isotope', 'genetic', 'chemical']",False,KF_GRD
+42,GPR,"['isotope', 'genetic', 'chemical']",True,KF_GRD
+7,RF_GPR,"['isotope', 'genetic']",True,KF_RND
+8,RF_GPR,"['isotope', 'genetic']",True,KF_GRD
+9,RF_GPR,"['isotope', 'chemical']",True,KF_RND
+10,RF_GPR,"['isotope', 'chemical']",True,KF_GRD
+11,RF_GPR,"['genetic', 'chemical']",True,KF_RND
+12,RF_GPR,"['genetic', 'chemical']",True,KF_GRD
+27,GPR,"['isotope', 'genetic']",False,KF_RND
+28,GPR,"['isotope', 'genetic']",True,KF_RND
+29,GPR,"['isotope', 'genetic']",False,KF_GRD
+30,GPR,"['isotope', 'genetic']",True,KF_GRD
+31,GPR,"['isotope', 'chemical']",False,KF_RND
+32,GPR,"['isotope', 'chemical']",True,KF_RND
+33,GPR,"['isotope', 'chemical']",False,KF_GRD
+34,GPR,"['isotope', 'chemical']",True,KF_GRD
+35,GPR,"['genetic', 'chemical']",False,KF_RND
+36,GPR,"['genetic', 'chemical']",True,KF_RND
+37,GPR,"['genetic', 'chemical']",False,KF_GRD
+38,GPR,"['genetic', 'chemical']",True,KF_GRD
+R1, random, ['isotope'], False, KF_RND
+R2, random, ['isotope'], False, KF_GRD
+R3, random, ['genetic'], False, KF_RND
+R4, random, ['genetic'], False, KF_GRD
+R5, random, ['chemical'], False, KF_RND
+R6, random, ['chemical'], False, KF_GRD
+R7, random, "['isotope', 'genetic', 'chemical']", False, KF_RND
+
+
+
