@@ -12,7 +12,7 @@ from tqdm import tqdm
 from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
 import multiprocessing as mp
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
-from config import LAT_MAX, LAT_MIN, LON_MAX, LON_MIN, GRID_RESOLUTION
+from Timbertracing_Thesis.config import LAT_MAX, LAT_MIN, LON_MAX, LON_MIN, GRID_RESOLUTION
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -36,10 +36,7 @@ def authenticate_and_initialize(project_name):
 def create_congo_basin_grid(resolution):
     
     #Create a grid over the Congo Basin with specified resolution (number of cells in lat/lon)
-    
-    #Parameters:
-    #resolution: tuple (n_lat, n_lon) specifying grid shape
-    
+ 
 
     n_lat = resolution
     n_lon = resolution
@@ -181,8 +178,7 @@ def add_worldclim_data_parallel(df, max_workers=None):
         if var in grid_df.columns:
             grid_df[var] = grid_df[var] * 0.1
 
-    # Precipitation (bio12-19) is usually in mm (scale 1), so no change needed there
-    # Rename temperature variables to remove leading zero (bio01 -> bio1, etc.)
+
     rename_dict = {col: col.replace('bio0', 'bio') for col in temp_vars + ["bio03"]}
     grid_df.rename(columns=rename_dict, inplace=True)
     

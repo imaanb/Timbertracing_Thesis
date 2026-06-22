@@ -1,12 +1,12 @@
 ### MAIN PARAMETERS ### 
 import numpy as np
-MAIN_METHOD = "GPR"  # "RF_GPR"
+MAIN_METHOD = "GPR"  # "GPR", "kriging", "RF_GPR"
 USE_ENV_VAR = True
 PLOT_ISOSCAPES = False
 VERBOSE = False
 REGRESSION = False 
-FEATURE_TYPES = ["genetic", "chemical", "isotope"] 
-TEST_METHOD = 'KF_GRD'  #['random', 'KF_RND', 'KF_GRD', "single_site"]
+FEATURE_TYPES = ["genetic", "chemical", "isotope"] #  ,"genetic", "chemical"] # , "genetic",  'chemical'] # 
+TEST_METHOD = 'KF_GRD'  # TEST_OPTIONS = ['random', 'KF_RND', 'KF_GRD', 'KF_GCN', 'KF_GCE', 'KF_GCS', 'KF_GCW']
 DROP_CORRELATION = True
 
 
@@ -29,6 +29,7 @@ GRID_PATH = f'data/congo_basin_grid_parallel_soil_{GRID_RESOLUTION}.csv'
 # ============================================================================
 DATA_PATH = 'data/transformed_genetic_data_with_soil.csv'
 SAVE_FLAG = True
+PLOT_HPD = False
 
 ENV_VARS = [
     'elevation', 'bio1', 'bio2', 'bio3', 'bio4', 'bio5', 'bio6', 'bio7',
@@ -40,8 +41,15 @@ ENV_VARS = [
     'soil_organic_carbon_density'
 ]
 
+PRIOR_TYPE = 'flat'
+SPEARMAN_THRESHOLD = 0.1
 PCA_ENABLED = True
 N_COMPONENTS = 0.99
+
+
+
+
+KDE_DISTR = False  ##possible culprit, worse if true?? 
 
 # ============================================================================
 # GPR SETTINGS
@@ -53,6 +61,14 @@ GPR_KERNEL = "matern"
 GPR_NOISE_INIT =  .07319624991123194
 GPR_MATERN_NU = 2.5
 
+# ============================================================================
+# KRIGING SETTINGS
+# ============================================================================
+KRIGING_METHOD = "EBKRP"
+VARIOGRAM_MODEL = 'spherical'
+ANISOTROPY_SCALING = 2.0
+ANISOTROPY_ANGLE = 30.0
+ENABLE_VARIOGRAM_PLOTS = False
 
 # ============================================================================
 # FEATURE SETTINGS
@@ -63,8 +79,20 @@ FEATURES_DICT = {
      'chemical': ["K", "Li", "Na", "Mg", "Al", "Si", "P", "Ca", "Ti", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zn", "Ga", "As", "Rb", "Sr", "Y", "Zr", "Mo", "Cd", "Sn", "Cs", "Ba", "La", "Ce", "Pr", "Nd", "Sm", "Eu", "Gd", "Tb", "Dy", "Er", "Yb", "W", "Pb", "Bi"],
      'isotope': ["D2H", "X18O","X13C","dS"]
 }
+"""
+
+FEATURES_DICT = {
+     'genetic': ["P5"],
+     'chemical': ["K"] , 
+      'isotope': ["D2H"] 
+}
+"""
+
+
+
 
 ISO_TYPE_MAP = {'P0': 'genetic', 'P1': 'genetic', 'P2': 'genetic', 'P3': 'genetic', 'P4': 'genetic', 'P5': 'genetic', 'P6': 'genetic', 'P7': 'genetic', 'P8': 'genetic', 'P9': 'genetic', 'P10': 'genetic', 'P11': 'genetic', 'P12': 'genetic', 'P13': 'genetic', 'P14': 'genetic', 'P15': 'genetic', 'P16': 'genetic', 'P17': 'genetic', 'P18': 'genetic', 'P19': 'genetic', 'P20': 'genetic', 'P21': 'genetic', 'P22': 'genetic', 'P23': 'genetic', 'P24': 'genetic', 'P25': 'genetic', 'P26': 'genetic', 'P27': 'genetic', 'P28': 'genetic', 'P29': 'genetic', 'P30': 'genetic', 'P31': 'genetic', 'P32': 'genetic', 'P33': 'genetic', 'P34': 'genetic', 'P35': 'genetic', 'P36': 'genetic', 'P37': 'genetic', 'P38': 'genetic', 'P39': 'genetic', 'P40': 'genetic', 'P41': 'genetic', 'P42': 'genetic', 'P43': 'genetic', 'P44': 'genetic', 'P45': 'genetic', 'P46': 'genetic', 'P47': 'genetic', 'P48': 'genetic', 'P49': 'genetic', 'P50': 'genetic', 'P51': 'genetic', 'P52': 'genetic', 'P53': 'genetic', 'P54': 'genetic', 'P55': 'genetic', 'P56': 'genetic', 'P57': 'genetic', 'P58': 'genetic', 'P59': 'genetic', 'P60': 'genetic', 'P61': 'genetic', 'P62': 'genetic', 'P63': 'genetic', 'P64': 'genetic', 'P65': 'genetic', 'P66': 'genetic', 'P67': 'genetic', 'P68': 'genetic', 'P69': 'genetic', 'P70': 'genetic', 'P71': 'genetic', 'P72': 'genetic', 'P73': 'genetic', 'P74': 'genetic', 'P75': 'genetic', 'P76': 'genetic', 'P77': 'genetic', 'P78': 'genetic', 'P79': 'genetic', 'P80': 'genetic', 'P81': 'genetic', 'P82': 'genetic', 'P83': 'genetic', 'P84': 'genetic', 'P85': 'genetic', 'P86': 'genetic', 'P87': 'genetic', 'P88': 'genetic', 'P89': 'genetic', 'P90': 'genetic', 'P91': 'genetic', 'P92': 'genetic', 'P93': 'genetic', 'P94': 'genetic', 'P95': 'genetic', 'P96': 'genetic', 'P97': 'genetic', 'P98': 'genetic', 'P99': 'genetic', 'P100': 'genetic', 'P101': 'genetic', 'P102': 'genetic', 'P103': 'genetic', 'P104': 'genetic', 'P105': 'genetic', 'P106': 'genetic', 'P107': 'genetic', 'P108': 'genetic', 'P109': 'genetic', 'P110': 'genetic', 'P111': 'genetic', 'P112': 'genetic', 'P113': 'genetic', 'P114': 'genetic', 'P115': 'genetic', 'P116': 'genetic', 'P117': 'genetic', 'P118': 'genetic', 'P119': 'genetic', 'P120': 'genetic', 'P121': 'genetic', 'P122': 'genetic', 'P123': 'genetic', 'P124': 'genetic', 'P125': 'genetic', 'P126': 'genetic', 'P127': 'genetic', 'P128': 'genetic', 'P129': 'genetic', 'P130': 'genetic', 'P131': 'genetic', 'P132': 'genetic', 'P133': 'genetic', 'P134': 'genetic', 'P135': 'genetic', 'P136': 'genetic', 'P137': 'genetic', 'P138': 'genetic', 'P139': 'genetic', 'P140': 'genetic', 'P141': 'genetic', 'P142': 'genetic', 'P143': 'genetic', 'P144': 'genetic', 'P145': 'genetic', 'P146': 'genetic', 'P147': 'genetic', 'P148': 'genetic', 'P149': 'genetic', 'P150': 'genetic', 'P151': 'genetic', 'P152': 'genetic', 'P153': 'genetic', 'P154': 'genetic', 'P155': 'genetic', 'P156': 'genetic', 'P157': 'genetic', 'P158': 'genetic', 'P159': 'genetic', 'P160': 'genetic', 'P161': 'genetic', 'P162': 'genetic', 'P163': 'genetic', 'P164': 'genetic', 'P165': 'genetic', 'P166': 'genetic', 'P167': 'genetic', 'P168': 'genetic', 'P169': 'genetic', 'P170': 'genetic', 'P171': 'genetic', 'P172': 'genetic', 'P173': 'genetic', 'P174': 'genetic', 'P175': 'genetic', 'P176': 'genetic', 'P177': 'genetic', 'P178': 'genetic', 'P179': 'genetic', 'P180': 'genetic', 'P181': 'genetic', 'P182': 'genetic', 'P183': 'genetic', 'P184': 'genetic', 'P185': 'genetic', 'P186': 'genetic', 'P187': 'genetic', 'P188': 'genetic', 'P189': 'genetic', 'P190': 'genetic', 'P191': 'genetic', 'P192': 'genetic', 'P193': 'genetic', 'P194': 'genetic', 'P195': 'genetic', 'P196': 'genetic', 'P197': 'genetic', 'P198': 'genetic', 'P199': 'genetic', 'P200': 'genetic', 'P201': 'genetic', 'P202': 'genetic', 'P203': 'genetic', 'P204': 'genetic', 'P205': 'genetic', 'P206': 'genetic', 'P207': 'genetic', 'P208': 'genetic', 'P209': 'genetic', 'P210': 'genetic', 'P211': 'genetic', 'P212': 'genetic', 'P213': 'genetic', 'P214': 'genetic', 'P215': 'genetic', 'P216': 'genetic', 'P217': 'genetic', 'P218': 'genetic', 'P219': 'genetic', 'P220': 'genetic', 'P221': 'genetic', 'P222': 'genetic', 'P223': 'genetic', 'P224': 'genetic', 'P225': 'genetic', 'P226': 'genetic', 'P227': 'genetic', 'P228': 'genetic', 'P229': 'genetic', 'P230': 'genetic', 'P231': 'genetic', 'P232': 'genetic', 'P233': 'genetic', 'P234': 'genetic', 'P235': 'genetic', 'P236': 'genetic', 'P237': 'genetic', 'P238': 'genetic', 'D2H': 'isotope', 'dS': 'isotope', 'X13C': 'isotope', 'X18O': 'isotope', 'Yb': 'chemical', 'W': 'chemical', 'Rb': 'chemical', 'Sr': 'chemical', 'Li': 'chemical', 'Na': 'chemical', 'Mg': 'chemical', 'Al': 'chemical', 'Si': 'chemical', 'P': 'chemical', 'K': 'chemical', 'Ca': 'chemical', 'Ti': 'chemical', 'Cr': 'chemical', 'Mn': 'chemical', 'Fe': 'chemical', 'Co': 'chemical', 'Ni': 'chemical', 'Cu': 'chemical', 'Zn': 'chemical', 'Ga': 'chemical', 'As': 'chemical', 'Y': 'chemical', 'Zr': 'chemical', 'Mo': 'chemical', 'Cd': 'chemical', 'Sn': 'chemical', 'Cs': 'chemical', 'Ba': 'chemical', 'La': 'chemical', 'Ce': 'chemical', 'Pr': 'chemical', 'Nd': 'chemical', 'Sm': 'chemical', 'Eu': 'chemical', 'Gd': 'chemical', 'Tb': 'chemical', 'Dy': 'chemical', 'Er': 'chemical', 'Pb': 'chemical', 'Bi': 'chemical'}
+
 
 
 PER_TYPE_PARAMS =  { "isotope": {
@@ -116,9 +144,50 @@ PER_TYPE_PARAMS =  { "isotope": {
                          }}
 
 
+
+
+
+
+
+
+
+"""if MAIN_METHOD == "GPR" else {
+                    "isotope": {
+                    "best_value_km": 526.163496994209,
+                    "lr": 0.0025550476658699837,
+                    "n_iters": 20,
+                    "noise_init": 0.00025262536480999897,
+                    "matern_nu": 2.5,
+                    "rf_n_estimators": 50,
+                    "rf_min_samples_leaf": 4,
+                    "rf_max_features": 0.8,
+                    "spearman_threshold": 0.30000000000000004,
+                    "correlation_threshold": 0.8500000000000001
+                    }, 
+                    "chemical":  {
+                    "best_value_km": 250.104600510522,
+                    "lr": 0.017052744223573918,
+                    "n_iters": 70,
+                    "matern_nu": 2.5,
+                    "noise_init": 0.0006823417639115617,
+                    "spearman_threshold": 0.35,
+                    "correlation_threshold": 0.9
+                    }, 
+                    "genetic": {
+                    "best_value_km": 268.7201981425887,
+                    "lr": 0.008749102341789947,
+                    "n_iters": 100,
+                    "matern_nu": 2.5,
+                    "noise_init": 0.010732941225614771,
+                    "spearman_threshold": 0.15000000000000002,
+                    "correlation_threshold": 0.92
+                    }}"""
+
+### for backward plot: X180, 
 # ============================================================================
 # TEST SETTINGS
 # ============================================================================
+GEOGRAPHIC_TEST = False
 OUTPUT_FILE = f"output//{MAIN_METHOD}"
 
 COMPLETENESS_REQUIRED = 0.75
@@ -220,6 +289,13 @@ CENTRAL_PERIPHERAL_SITES = {
     'central': [11, 9, 12, 10, 36, 18],
     'peripheral': [37, 15, 31, 17, 3, 13]
 }
+
+# ============================================================================
+# EXPERIMENT SETTINGS
+# ============================================================================
+EXPERIMENT_VARIABLE = "feature_types"
+EXPERIMENT_OPTIONS = [1, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 120, 150, 200]
+
 
 # ============================================================================
 # HELPER FUNCTIONS
