@@ -44,13 +44,13 @@ from scipy.stats import kstest, t
 from sklearn.cluster import KMeans
 from gpu_gpr import save_3panel_map
 
-from config import (
+from Timbertracing_Thesis.config import (
     LAT_MAX, LAT_MIN, LON_MAX, LON_MIN, GRID_RESOLUTION, DATA_PATH,
     ENV_VARS, FEATURES_DICT, FEATURE_TYPES, OUTPUT_FILE,
     GPR_N_ITERS, GPR_LR, PLOT_ISOSCAPES, PRIOR_TYPE, USE_ENV_VAR, VERBOSE,
     PLOT_HPD, GPR_NOISE_INIT, GRID_PATH, DROP_CORRELATION, CORRELATION_THRESHOLD
 )
-from studentt_gpr import build_land_mask_natural_earth, drop_correlated_features
+from Timbertracing_Thesis.studentt_gpr import build_land_mask_natural_earth, drop_correlated_features
 import matplotlib.tri as mtri
 import warnings
 from tqdm import tqdm

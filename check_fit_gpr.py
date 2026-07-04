@@ -49,7 +49,7 @@ from scipy.stats import probplot
 from scipy.stats import kstest, t
 
 
-from config import (
+from Timbertracing_Thesis.config import (
     LAT_MAX, LAT_MIN, LON_MAX, LON_MIN, GRID_RESOLUTION, DATA_PATH,
     ENV_VARS, FEATURES_DICT, FEATURE_TYPES, TEST_METHOD, OUTPUT_FILE,
     GPR_N_ITERS, GPR_LR, PLOT_ISOSCAPES, PRIOR_TYPE, USE_ENV_VAR, VERBOSE, COMPLETENESS_REQUIRED,
@@ -68,7 +68,7 @@ warnings.filterwarnings("ignore", category=UserWarning)
 
 
 import pandas as pd
-from config import FEATURES_DICT, FEATURE_TYPES
+from Timbertracing_Thesis.config import FEATURES_DICT, FEATURE_TYPES
 
 isotopes = []
 for ft in FEATURE_TYPES:

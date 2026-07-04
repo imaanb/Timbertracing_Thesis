@@ -10,11 +10,11 @@ import matplotlib.pyplot as plt
 from sklearn.preprocessing import PowerTransformer
 import torch
 
-from studentt_gpr import run_gpr_pipeline # studentt_gpr import  run_gpr_pipeline #
+from Timbertracing_Thesis.studentt_gpr import run_gpr_pipeline # studentt_gpr import  run_gpr_pipeline #
 from snllius.EBKRPModel import run_kriging_pipeline
 #from kriging import run_kriging_pipeline
-from rf_studentt import run_RF_gpr_pipeline
-from config import (
+from Timbertracing_Thesis.rf_studentt import run_RF_gpr_pipeline
+from Timbertracing_Thesis.config import (
     ISO_TYPE_MAP, LAT_MAX, LAT_MIN, LON_MAX, LON_MIN, GRID_RESOLUTION, DATA_PATH,  
     ENV_VARS, FEATURES_DICT, FEATURE_TYPES, PER_TYPE_PARAMS, TEST_METHOD, OUTPUT_FILE, 
     GPR_N_ITERS, GPR_LR, PLOT_ISOSCAPES, PRIOR_TYPE, USE_ENV_VAR, VERBOSE, COMPLETENESS_REQUIRED,
